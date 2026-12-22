@@ -1,8 +1,50 @@
-یک فایل کامل index.html برای سایت «فال حافظ آنلاین» بنویس که ویژگی‌های زیر را داشته باشد:
-- زبان فارسی و راست‌به‌چپ (lang="fa" dir="rtl").
-- لینک فونت فارسی Vazirmatn از Google Fonts در تگ head لود شود.
-- شامل یک هدر (عنوان و توضیح کوتاه برای نیت کردن).
-- یک کارت سه‌بعدی تعاملی (flip-card) که دو رو دارد: روی اول شامل دکمه «گرفتن فال» و روی دوم شامل شماره غزل، متن شعر، تعبیر، و دو دکمه «فال دوباره» و «کپی متن فال».
-- یک بخش مجزا در پایین صفحه با عنوان «خدمات اختصاصی» و دکمه «سفارش فال اختصاصی (به‌زودی)» تا در آینده به درگاه پرداخت یا فرم سفارش وصل شود.
-- به فایل‌های style.css و app.js لینک داده شود.
-فقط کد نهایی index.html را بده.
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>فال حافظ آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>فال حافظ آنلاین</h1>
+      <p>نیت کنید و کارت را برگردانید</p>
+    </header>
+
+    <section class="scene">
+      <div class="flip-card" id="flip-card">
+        <div class="card-face card-front">
+          <p class="hint">آماده‌اید؟</p>
+          <button type="button" id="fal-btn">گرفتن فال</button>
+        </div>
+
+        <div class="card-face card-back">
+          <h2 id="fal-title"></h2>
+          <pre id="fal-poem"></pre>
+          <div class="interpretation">
+            <strong>تعبیر:</strong>
+            <p id="fal-text"></p>
+          </div>
+          <div class="actions">
+            <button type="button" id="again-btn">فال دوباره</button>
+            <button type="button" id="copy-btn">کپی متن فال</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="premium-box">
+      <h3>خدمات اختصاصی</h3>
+      <p>درخواست تعبیر تخصصی یا مشاوره فردی</p>
+      <a href="#" id="premium-link" class="premium-btn">سفارش فال اختصاصی (به‌زودی)</a>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
